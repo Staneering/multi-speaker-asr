@@ -20,6 +20,8 @@ cleans up the transcript; WER/CER evaluation closes the loop.
 > runs without any API key — set `LLM_API_KEY` in `.env` to switch the
 > refinement stage to a hosted LLM.
 
+**Live demo:** [huggingface.co/spaces/StanleyO/multi-speaker-asr](https://huggingface.co/spaces/StanleyO/multi-speaker-asr)
+
 ---
 
 ## Quick Start with UI
