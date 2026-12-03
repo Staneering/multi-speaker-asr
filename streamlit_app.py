@@ -43,8 +43,9 @@ with st.sidebar:
     whisper_model = st.selectbox(
         "Whisper model size",
         options=["tiny", "base", "small", "medium", "large-v3"],
-        index=1,
-        help="Tiny: fastest (~1 min), lowest accuracy. Base: balanced (~2 min). Small/Medium: better accuracy, slower.",
+        index=0,
+        help="Tiny: fastest, lowest memory - recommended on free cloud hosting. "
+             "Base: balanced (~2 min). Small/Medium: better accuracy, slower and RAM-heavy.",
     )
 
     prompt_strategy = st.selectbox(
