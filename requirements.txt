@@ -1,0 +1,26 @@
+# --- core ---
+numpy>=1.24
+soundfile>=0.12
+librosa>=0.10
+scipy>=1.11
+pydub>=0.25
+
+# --- ASR ---
+openai-whisper>=20231117
+# faster-whisper is optional: pip install faster-whisper   (CTranslate2 backend, faster on CPU)
+
+# --- LLM ---
+openai>=1.30           # OpenAI-compatible; works with local servers (llama.cpp, vLLM, LM Studio) too
+python-dotenv>=1.0
+tenacity>=8.2          # retry/backoff for transient API errors
+
+# --- evaluation ---
+jiwer>=3.0             # WER / CER
+pandas>=2.0
+pyyaml>=6.0
+
+# --- UI (Streamlit; for the Gradio UI run: pip install gradio) ---
+streamlit>=1.28
+
+# --- this repo's msasr package (audio/preprocess/asr/llm/evaluate/pipeline) ---
+.

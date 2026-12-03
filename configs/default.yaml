@@ -1,0 +1,38 @@
+# Pipeline configuration. Values can be overridden by environment variables
+# (see .env.example) or the CLI flags in `python -m msasr.pipeline`.
+
+asr:
+  model: base                  # Whisper model size
+  device: cpu
+  language: en
+  task: transcribe
+  beam_size: 5
+  vad_filter: false            # Whisper handles multi-speaker better without VAD
+
+preprocess:
+  target_sample_rate: 16000
+  mono: true
+  normalize: true
+  trim_silence: true
+  min_duration_s: 0.5
+  max_duration_s: 300.0
+
+llm:
+  provider: openai             # openai | offline
+  model: gpt-4o-mini
+  temperature: 0.2
+  max_output_tokens: 2048
+  timeout: 60
+  prompt_strategy: dialogue    # dialogue | generic | minimal
+
+evaluate:
+  compute_wer: true
+  compute_cer: true
+  lowercase: true
+  remove_punctuation: false
+
+dataset:
+  name: librimix
+  subset: libri2mix
+  split: test
+  sample_limit: 10             # limit number of files processed (0 = no limit)
